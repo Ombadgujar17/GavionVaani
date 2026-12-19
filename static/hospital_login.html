@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Desk Sign In — Sahyadri Multi-Specialty Hospital, Pune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased bg-[#F8FAFC] text-[#0F172A] flex flex-col justify-center px-4 py-12">
+  <main class="w-full max-w-sm mx-auto">
+    <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-[#0F766E] text-white flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-semibold text-[#0F172A]">Hospital Desk</h1>
+          <p class="text-xs text-[#475569]">Sahyadri Multi-Specialty Hospital, Pune</p>
+        </div>
+      </div>
+
+      <form id="hospitalLoginForm" class="space-y-4">
+        <div>
+          <label for="usernameInput" class="block text-xs font-medium text-[#0F172A] mb-1.5">Username</label>
+          <input
+            id="usernameInput"
+            name="username"
+            type="text"
+            required
+            autocomplete="username"
+            placeholder="admin"
+            class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E] focus:border-[#0F766E]"
+          />
+        </div>
+
+        <div>
+          <label for="passwordInput" class="block text-xs font-medium text-[#0F172A] mb-1.5">Password</label>
+          <input
+            id="passwordInput"
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="•••••"
+            class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E] focus:border-[#0F766E]"
+          />
+        </div>
+
+        <p id="loginError" role="alert" class="hidden text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+
+        <button
+          id="loginSubmitBtn"
+          type="submit"
+          class="w-full py-2.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] disabled:opacity-50 text-white text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
+        >
+          Sign in to Hospital Desk
+        </button>
+      </form>
+
+      <div class="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#475569]">
+        <span>7-day staff session</span>
+        <span class="font-mono">Demo: admin / admin</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("hospitalLoginForm");
+      const usernameInput = document.getElementById("usernameInput");
+      const passwordInput = document.getElementById("passwordInput");
+      const loginError = document.getElementById("loginError");
+      const submitBtn = document.getElementById("loginSubmitBtn");
+
+      form.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        loginError.classList.add("hidden");
+        loginError.textContent = "";
+        submitBtn.disabled = true;
+
+        try {
+          const resp = await fetch("/hospital/login", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              username: usernameInput.value.trim(),
+              password: passwordInput.value
+            })
+          });
+          const data = await resp.json().catch(function () { return {}; });
+          if (!resp.ok) {
+            loginError.textContent = data.detail || "Invalid username or password.";
+            loginError.classList.remove("hidden");
+            return;
+          }
+          window.location.href = data.redirect || "/hospital";
+        } catch (err) {
+          loginError.textContent = "Unable to reach server. Please try again.";
+          loginError.classList.remove("hidden");
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Desk — Sahyadri Multi-Specialty Hospital, Pune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      background-image: radial-gradient(ellipse 80% 45% at 50% 0%, #F0FDFA 0%, #F8FAFC 65%);
+      color: #0F172A;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .leave-stripe {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #FFF1F2,
+        #FFF1F2 8px,
+        #FFE4E6 8px,
+        #FFE4E6 16px
+      );
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased text-[#0F172A]">
+  <!-- Quiet Clinical Header (Strict Staff Navigation Only) -->
+  <header class="bg-white/95 backdrop-blur-xs border-b border-[#E2E8F0] sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[#0F766E] text-white flex items-center justify-center shrink-0 shadow-xs" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5">
+            <h1 class="font-display text-sm sm:text-base font-semibold text-[#0F172A] truncate">Hospital Desk</h1>
+            <span class="hidden sm:inline-flex items-center gap-1.5 text-xs text-[#0F766E] font-medium px-2 py-0.5 rounded-full bg-[#F0FDFA] border border-teal-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E] animate-pulse"></span>
+              Live
+            </span>
+          </div>
+          <p id="hospitalTitle" class="text-xs text-[#475569] truncate">Sahyadri Multi-Specialty Hospital, Pune</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <span id="istDatePill" class="hidden md:inline-flex items-center text-xs text-[#475569] tabular-nums px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]">Asia/Kolkata</span>
+        <span id="lastSyncedLabel" class="hidden lg:inline-block text-xs text-[#475569] font-mono tabular-nums">Synced —</span>
+        <button
+          id="resetDemoBtn"
+          type="button"
+          class="text-xs sm:text-sm font-medium text-rose-800 hover:bg-rose-50 bg-white border border-[#E2E8F0] px-3 py-1.5 rounded-lg shadow-xs transition-colors"
+        >
+          Reset Demo
+        </button>
+        <form action="/hospital/logout" method="post" class="inline">
+          <button
+            id="logoutBtn"
+            type="submit"
+            class="text-xs sm:text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:bg-slate-100 bg-white border border-[#E2E8F0] px-3 py-1.5 rounded-lg shadow-xs transition-colors"
+          >
+            Log out
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- 4-Card KPI Summary Strip -->
+    <section aria-label="Schedule metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <p class="text-xs text-[#475569]">Total Bookings</p>
+          <p id="kpiExpected" class="font-display text-2xl font-semibold text-[#0F172A] tabular-nums mt-1">0</p>
+          <p id="kpiReservedNote" class="text-[11px] text-[#475569] tabular-nums mt-0.5">Live queue</p>
+        </div>
+        <span class="w-8 h-8 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <p class="text-xs text-[#475569]">Open Slots</p>
+          <p id="kpiOpenSlots" class="font-display text-2xl font-semibold text-[#0F766E] tabular-nums mt-1">0</p>
+          <p class="text-[11px] text-[#475569] mt-0.5">Selected day spots</p>
+        </div>
+        <span class="w-8 h-8 rounded-lg bg-[#F0FDFA] border border-teal-200 text-[#0F766E] flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </span>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <p class="text-xs text-[#475569]">Checked In</p>
+          <p id="kpiCheckedIn" class="font-display text-2xl font-semibold text-emerald-700 tabular-nums mt-1">0</p>
+          <p id="kpiPendingNote" class="text-[11px] text-[#475569] tabular-nums mt-0.5">0 awaiting arrival</p>
+        </div>
+        <span class="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <p class="text-xs text-[#475569]">Doctors On Leave</p>
+          <p id="kpiOnLeave" class="font-display text-2xl font-semibold text-rose-700 tabular-nums mt-1">0</p>
+          <p class="text-[11px] text-[#475569] mt-0.5">Holiday / unavailable</p>
+        </div>
+        <span class="w-8 h-8 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+        </span>
+      </div>
+    </section>
+
+    <!-- Interactive 7-Day Rolling Date Strip -->
+    <section aria-label="7-day rolling schedule" class="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 overflow-x-auto pb-1 lg:pb-0">
+        <div id="dateStrip" class="flex items-center gap-2 shrink-0"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs text-[#475569] shrink-0">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>Open</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Partial</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-400"></span>Full</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-600"></span>On Leave</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>Checked In</span>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left 8 cols: Doctors & Radiology Schedule -->
+      <section class="lg:col-span-8 space-y-6" aria-label="Doctors and Radiology Schedule">
+        <div class="space-y-3">
+          <h2 class="text-xs font-medium text-[#475569] px-1">Doctors (OPD) — click any card for day timeline</h2>
+          <div id="doctorsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-xs font-medium text-[#475569] px-1">Radiology &amp; Diagnostics</h2>
+          <div id="radiologyGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- Right 4 cols: Check-In Scanner + Live Bookings Queue -->
+      <aside class="lg:col-span-4 space-y-5" aria-label="Check-In and Bookings Queue">
+        <!-- Check-In Scanner -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold text-[#0F172A]">Desk Check-In</h2>
+            <button
+              id="toggleCameraBtn"
+              type="button"
+              class="text-xs font-medium px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] border border-[#E2E8F0] transition-colors"
+            >
+              Scan QR
+            </button>
+          </div>
+
+          <form id="checkinForm" class="flex items-center gap-2">
+            <label for="bookingIdInput" class="sr-only">Booking ID</label>
+            <input
+              id="bookingIdInput"
+              type="text"
+              placeholder="GV-2026-XXXX"
+              autocomplete="off"
+              class="flex-1 text-sm font-mono tabular-nums uppercase px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E] focus:border-[#0F766E]"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-medium shadow-xs transition-colors"
+            >
+              Check In
+            </button>
+          </form>
+
+          <div id="qrReaderWrap" class="hidden rounded-xl overflow-hidden border border-[#E2E8F0] bg-slate-900">
+            <div id="qrReader" class="w-full"></div>
+          </div>
+
+          <div id="checkinResult" class="hidden rounded-xl px-3 py-2 text-xs border"></div>
+        </div>
+
+        <!-- Live Bookings Queue -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs overflow-hidden">
+          <div class="px-4 py-3.5 border-b border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-semibold text-[#0F172A]">Live bookings</h2>
+              <span id="queueCountPill" class="text-xs font-mono tabular-nums px-2 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-[#475569]">0</span>
+            </div>
+            <button
+              id="togglePhonesBtn"
+              type="button"
+              class="text-xs font-medium text-[#0F766E] hover:text-[#115E59] transition-colors"
+            >
+              Show phones
+            </button>
+          </div>
+          <div id="bookingsQueue" class="divide-y divide-[#E2E8F0] max-h-[34rem] overflow-y-auto">
+            <p class="p-5 text-xs text-[#475569] text-center">
+              No live bookings yet.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Calendar-Style Day Schedule Slide-Over Drawer -->
+  <div id="dayScheduleDrawerBackdrop" class="hidden fixed inset-0 z-40 bg-slate-900/35 flex justify-end">
+    <section aria-label="Doctor Day Schedule" class="w-full max-w-lg bg-white h-full shadow-2xl border-l border-[#E2E8F0] flex flex-col">
+      <div class="px-5 py-4 border-b border-[#E2E8F0] bg-[#F8FAFC] space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h2 id="drawerProviderName" class="font-display text-base font-semibold text-[#0F172A] truncate"></h2>
+            <p id="drawerProviderMeta" class="text-xs text-[#475569] mt-0.5 tabular-nums"></p>
+          </div>
+          <button
+            id="closeScheduleDrawerBtn"
+            type="button"
+            class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-white border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] shrink-0"
+          >
+            Close
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-1.5">
+            <button
+              id="drawerPrevDayBtn"
+              type="button"
+              aria-label="Previous day"
+              class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 border border-[#E2E8F0] text-xs font-medium text-[#0F172A] disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              ← Prev
+            </button>
+            <span id="drawerDateLabel" class="text-xs font-medium text-[#0F172A] tabular-nums px-2"></span>
+            <button
+              id="drawerNextDayBtn"
+              type="button"
+              aria-label="Next day"
+              class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 border border-[#E2E8F0] text-xs font-medium text-[#0F172A] disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Next →
+            </button>
+          </div>
+
+          <button
+            id="drawerTogglePhonesBtn"
+            type="button"
+            class="text-xs font-medium text-[#0F766E] hover:text-[#115E59]"
+          >
+            Show phones
+          </button>
+        </div>
+      </div>
+
+      <div id="drawerScheduleBody" class="p-5 flex-1 overflow-y-auto space-y-5 bg-white"></div>
+    </section>
+  </div>
+
+  <!-- Complete Visit & Add Prescription Dialog -->
+  <dialog id="rxDialog" class="rounded-2xl border border-[#E2E8F0] shadow-2xl p-0 w-full max-w-md backdrop:bg-slate-900/35">
+    <form id="rxForm" class="p-5 space-y-3.5 bg-white">
+      <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
+        <div>
+          <h3 class="text-sm font-semibold text-[#0F172A]">Complete Visit &amp; Add Prescription</h3>
+          <p id="rxBookingMeta" class="text-xs text-[#475569] font-mono tabular-nums"></p>
+        </div>
+        <button id="rxCancelBtn" type="button" class="text-xs text-[#475569] hover:text-[#0F172A] px-2 py-1">Cancel</button>
+      </div>
+      <div>
+        <label for="rxDiagnosis" class="block text-xs font-medium text-[#0F172A] mb-1">Diagnosis</label>
+        <input id="rxDiagnosis" type="text" required placeholder="e.g. Viral Fever" class="w-full text-sm px-3 py-2 rounded-lg border border-[#E2E8F0]" />
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <label for="rxMedName" class="block text-xs text-[#475569] mb-1">Medicine</label>
+          <input id="rxMedName" type="text" required placeholder="Dolo 650" class="w-full text-xs px-2.5 py-2 rounded-lg border border-[#E2E8F0]" />
+        </div>
+        <div>
+          <label for="rxMedDosage" class="block text-xs text-[#475569] mb-1">Dosage</label>
+          <input id="rxMedDosage" type="text" required placeholder="1 tab BD" class="w-full text-xs px-2.5 py-2 rounded-lg border border-[#E2E8F0]" />
+        </div>
+        <div>
+          <label for="rxMedDuration" class="block text-xs text-[#475569] mb-1">Duration</label>
+          <input id="rxMedDuration" type="text" required placeholder="3 days" class="w-full text-xs px-2.5 py-2 rounded-lg border border-[#E2E8F0]" />
+        </div>
+      </div>
+      <div>
+        <label for="rxAdvice" class="block text-xs font-medium text-[#0F172A] mb-1">Advice</label>
+        <input id="rxAdvice" type="text" placeholder="Warm fluids and rest" class="w-full text-sm px-3 py-2 rounded-lg border border-[#E2E8F0]" />
+      </div>
+      <div>
+        <label for="rxFollowUp" class="block text-xs font-medium text-[#0F172A] mb-1">Follow-up date (optional)</label>
+        <input id="rxFollowUp" type="date" class="w-full text-sm px-3 py-2 rounded-lg border border-[#E2E8F0] tabular-nums" />
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-medium transition-colors">
+        Save Prescription &amp; Complete
+      </button>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      const state = {
+        selectedDate: null,
+        availableDates: [],
+        providersData: null,
+        bookingsData: null,
+        refreshInFlight: false,
+        scanner: null,
+        scannerActive: false,
+        showPhones: false,
+        activeDrawerProviderId: null,
+      };
+
+      const el = {
+        hospitalTitle: document.getElementById("hospitalTitle"),
+        istDatePill: document.getElementById("istDatePill"),
+        dateStrip: document.getElementById("dateStrip"),
+        lastSyncedLabel: document.getElementById("lastSyncedLabel"),
+        resetDemoBtn: document.getElementById("resetDemoBtn"),
+        kpiExpected: document.getElementById("kpiExpected"),
+        kpiReservedNote: document.getElementById("kpiReservedNote"),
+        kpiOpenSlots: document.getElementById("kpiOpenSlots"),
+        kpiCheckedIn: document.getElementById("kpiCheckedIn"),
+        kpiPendingNote: document.getElementById("kpiPendingNote"),
+        kpiOnLeave: document.getElementById("kpiOnLeave"),
+        doctorsGrid: document.getElementById("doctorsGrid"),
+        radiologyGrid: document.getElementById("radiologyGrid"),
+        checkinForm: document.getElementById("checkinForm"),
+        bookingIdInput: document.getElementById("bookingIdInput"),
+        toggleCameraBtn: document.getElementById("toggleCameraBtn"),
+        qrReaderWrap: document.getElementById("qrReaderWrap"),
+        checkinResult: document.getElementById("checkinResult"),
+        queueCountPill: document.getElementById("queueCountPill"),
+        togglePhonesBtn: document.getElementById("togglePhonesBtn"),
+        bookingsQueue: document.getElementById("bookingsQueue"),
+        dayScheduleDrawerBackdrop: document.getElementById("dayScheduleDrawerBackdrop"),
+        closeScheduleDrawerBtn: document.getElementById("closeScheduleDrawerBtn"),
+        drawerProviderName: document.getElementById("drawerProviderName"),
+        drawerProviderMeta: document.getElementById("drawerProviderMeta"),
+        drawerPrevDayBtn: document.getElementById("drawerPrevDayBtn"),
+        drawerDateLabel: document.getElementById("drawerDateLabel"),
+        drawerNextDayBtn: document.getElementById("drawerNextDayBtn"),
+        drawerTogglePhonesBtn: document.getElementById("drawerTogglePhonesBtn"),
+        drawerScheduleBody: document.getElementById("drawerScheduleBody"),
+      };
+
+      function getInitials(name) {
+        const cleaned = (name || "").replace(/^Dr\.\s*/i, "").trim();
+        const parts = cleaned.split(/\s+/);
+        if (parts.length >= 2) {
+          return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+        return cleaned.slice(0, 3).toUpperCase() || "DR";
+      }
+
+      function maskPhone(phone) {
+        if (!phone) return "";
+        const s = String(phone).trim();
+        if (state.showPhones || s.length <= 4) return s;
+        return "••••••" + s.slice(-4);
+      }
+
+      function showCheckinFeedback(message, tone) {
+        const toneClasses = {
+          success: "bg-emerald-50 text-emerald-900 border-emerald-200",
+          warn: "bg-amber-50 text-amber-900 border-amber-200",
+          error: "bg-rose-50 text-rose-900 border-rose-200",
+        };
+        el.checkinResult.className = "rounded-xl px-3 py-2 text-xs border " + (toneClasses[tone] || toneClasses.warn);
+        el.checkinResult.textContent = message;
+        el.checkinResult.classList.remove("hidden");
+      }
+
+      function extractBookingIdFromScan(decodedText) {
+        const raw = (decodedText || "").trim();
+        if (raw.startsWith("{")) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed.booking_id) return String(parsed.booking_id).trim().toUpperCase();
+          } catch (_) {}
+        }
+        return raw.toUpperCase();
+      }
+
+      async function performCheckin(rawBookingId) {
+        const bookingId = extractBookingIdFromScan(rawBookingId);
+        if (!bookingId) {
+          showCheckinFeedback("Enter or scan a Booking ID (e.g. GV-2026-XXXX).", "warn");
+          return;
+        }
+        el.bookingIdInput.value = bookingId;
+
+        try {
+          const resp = await fetch("/checkin/" + encodeURIComponent(bookingId), { method: "POST" });
+          const data = await resp.json().catch(function () { return {}; });
+          if (!resp.ok) {
+            showCheckinFeedback(data.detail || ("Booking '" + bookingId + "' not found."), "error");
+            return;
+          }
+          if (data.status === "CHECKED_IN") {
+            const name = data.booking && data.booking.patient_name ? data.booking.patient_name : bookingId;
+            showCheckinFeedback("Checked in: " + name + " (" + bookingId + ")", "success");
+          } else if (data.status === "ALREADY_CHECKED_IN") {
+            showCheckinFeedback("Already checked in: " + bookingId, "warn");
+          }
+          await refreshBoard();
+        } catch (err) {
+          showCheckinFeedback("Network error during check-in.", "error");
+        }
+      }
+
+      function computeBucketBadgeState(provider, dateKey, bucketName, dayBuckets, checkedInBuckets) {
+        const info = (dayBuckets && dayBuckets[bucketName]) || { open: [], booked: [], total: 0, is_full: true };
+        const openCount = (info.open || []).length;
+        const totalCount = info.total || 0;
+        const hasCheckedIn = checkedInBuckets.has(provider.id + "|" + dateKey + "|" + bucketName);
+
+        const morningFull = !(dayBuckets && dayBuckets.morning && (dayBuckets.morning.open || []).length > 0);
+        const eveningFull = !(dayBuckets && dayBuckets.evening && (dayBuckets.evening.open || []).length > 0);
+        const noonOnlyOpen = bucketName === "noon" && openCount > 0 && morningFull && eveningFull;
+
+        if (hasCheckedIn) {
+          return {
+            label: "Checked In",
+            cls: "bg-[#F0FDFA] text-[#0F766E] border-teal-200",
+            dot: "bg-[#0F766E]",
+            info: info,
+          };
+        }
+        if (openCount === 0 || totalCount === 0) {
+          return {
+            label: "Full",
+            cls: "bg-slate-100 text-[#475569] border-[#E2E8F0]",
+            dot: "bg-slate-400",
+            info: info,
+          };
+        }
+        const bCount = info.booked_count != null ? info.booked_count : 0;
+        const bCap = info.capacity != null ? info.capacity : totalCount;
+        if (noonOnlyOpen || (bCount > 0 && bCount < bCap)) {
+          return {
+            label: noonOnlyOpen ? "Noon only" : "Partial",
+            cls: "bg-amber-50/80 text-amber-900 border-amber-200",
+            dot: "bg-amber-500",
+            info: info,
+          };
+        }
+        return {
+          label: "Open",
+          cls: "bg-emerald-50/70 text-emerald-900 border-emerald-200",
+          dot: "bg-emerald-600",
+          info: info,
+        };
+      }
+
+      function createProviderCard(provider, isRadiology, checkedInBuckets) {
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl border border-[#E2E8F0] shadow-xs hover:shadow-md hover:border-teal-200 p-4 flex flex-col gap-3.5 cursor-pointer transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0F766E]";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-label", "View day schedule for " + provider.name);
+
+        function openCard() {
+          openDayScheduleDrawer(provider.id);
+        }
+        card.addEventListener("click", openCard);
+        card.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            openCard();
+          }
+        });
+
+        const top = document.createElement("div");
+        top.className = "flex items-start justify-between gap-3";
+
+        const leftWrap = document.createElement("div");
+        leftWrap.className = "flex items-center gap-3 min-w-0";
+
+        const avatar = document.createElement("div");
+        avatar.className = "w-9 h-9 rounded-xl bg-[#F0FDFA] border border-teal-200 text-[#0F766E] text-xs font-semibold flex items-center justify-center shrink-0";
+        avatar.textContent = getInitials(provider.name);
+
+        const titleWrap = document.createElement("div");
+        titleWrap.className = "min-w-0";
+        const title = document.createElement("h3");
+        title.className = "text-sm font-semibold text-[#0F172A] truncate";
+        title.textContent = provider.name;
+
+        const sub = document.createElement("p");
+        sub.className = "text-xs text-[#475569] mt-0.5 truncate";
+        sub.textContent = provider.department + (provider.room ? (" · " + provider.room) : (provider.radiologist ? (" · " + provider.radiologist) : ""));
+        titleWrap.appendChild(title);
+        titleWrap.appendChild(sub);
+
+        leftWrap.appendChild(avatar);
+        leftWrap.appendChild(titleWrap);
+
+        const rightMeta = document.createElement("div");
+        rightMeta.className = "flex flex-col items-end gap-1 shrink-0";
+
+        const fee = document.createElement("span");
+        fee.className = "text-xs font-medium tabular-nums text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-0.5 rounded-md";
+        fee.textContent = "₹" + provider.fee_inr;
+
+        const viewHint = document.createElement("span");
+        viewHint.className = "text-[11px] font-medium text-[#0F766E]";
+        viewHint.textContent = "View day >";
+
+        rightMeta.appendChild(fee);
+        rightMeta.appendChild(viewHint);
+
+        top.appendChild(leftWrap);
+        top.appendChild(rightMeta);
+        card.appendChild(top);
+
+        // Morning / Noon / Evening bucket pills OR On Leave / Holiday state
+        const leaveReason = provider.unavailable_dates && provider.unavailable_dates[state.selectedDate];
+        if (leaveReason) {
+          const leaveBanner = document.createElement("div");
+          leaveBanner.className = "leave-stripe rounded-xl border border-rose-200 text-rose-900 px-3.5 py-3 flex items-center justify-between gap-2";
+          const leaveLabel = document.createElement("span");
+          leaveLabel.className = "text-xs font-semibold";
+          leaveLabel.textContent = leaveReason;
+          const leavePill = document.createElement("span");
+          leavePill.className = "text-[11px] font-medium px-2 py-0.5 rounded-full bg-white text-rose-800 border border-rose-200";
+          leavePill.textContent = "Unavailable";
+          leaveBanner.appendChild(leaveLabel);
+          leaveBanner.appendChild(leavePill);
+          card.appendChild(leaveBanner);
+        } else {
+          const dayBuckets = (provider.buckets_by_date && provider.buckets_by_date[state.selectedDate]) || {};
+          const bucketRow = document.createElement("div");
+          bucketRow.className = "grid grid-cols-3 gap-2";
+
+          const bucketLabels = { morning: "Morning", noon: "Noon", evening: "Evening" };
+          for (const bName of ["morning", "noon", "evening"]) {
+            const bState = computeBucketBadgeState(provider, state.selectedDate, bName, dayBuckets, checkedInBuckets);
+            const badge = document.createElement("div");
+            badge.className = "rounded-xl border px-2.5 py-2 flex flex-col gap-1 " + bState.cls;
+
+            const head = document.createElement("div");
+            head.className = "flex items-center justify-between gap-1";
+            const nameEl = document.createElement("span");
+            nameEl.className = "text-[11px] font-medium";
+            nameEl.textContent = bucketLabels[bName];
+            const dot = document.createElement("span");
+            dot.className = "w-1.5 h-1.5 rounded-full " + bState.dot;
+            head.appendChild(nameEl);
+            head.appendChild(dot);
+
+            const statusRow = document.createElement("div");
+            statusRow.className = "flex items-center justify-between gap-1";
+            const statusEl = document.createElement("span");
+            statusEl.className = "text-[11px] font-medium";
+            statusEl.textContent = bState.label;
+
+            const capBadge = document.createElement("span");
+            capBadge.className = "text-[11px] font-mono tabular-nums opacity-90";
+            const bCount = bState.info.booked_count != null ? bState.info.booked_count : (bState.info.booked || []).length;
+            const bCap = bState.info.capacity != null ? bState.info.capacity : (bState.info.total || 0);
+            capBadge.textContent = bCap > 0 ? (bCount + "/" + bCap) : "0/0";
+            statusRow.appendChild(statusEl);
+            statusRow.appendChild(capBadge);
+
+            const timesEl = document.createElement("span");
+            timesEl.className = "text-[11px] font-mono tabular-nums opacity-80 truncate";
+            const openList = bState.info.open || [];
+            const bookedList = bState.info.booked || [];
+            timesEl.textContent = openList.length > 0
+              ? openList.join(", ")
+              : (bookedList.length > 0 ? "Full" : "—");
+
+            badge.appendChild(head);
+            badge.appendChild(statusRow);
+            badge.appendChild(timesEl);
+            bucketRow.appendChild(badge);
+          }
+          card.appendChild(bucketRow);
+        }
+
+        if (isRadiology && provider.prep_note) {
+          const prep = document.createElement("p");
+          prep.className = "text-xs text-[#475569] bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-3 py-2";
+          prep.textContent = "Prep: " + provider.prep_note;
+          card.appendChild(prep);
+        }
+
+        return card;
+      }
+
+      function renderDateStrip() {
+        const dates = (state.providersData && state.providersData.available_dates) || [];
+        const infoList = (state.providersData && state.providersData.available_date_info) || [];
+        if (dates.length === 0) return;
+
+        if (!state.selectedDate || dates.indexOf(state.selectedDate) === -1) {
+          state.selectedDate = dates[0];
+        }
+
+        const infoByDate = {};
+        for (const item of infoList) {
+          if (item && item.date) infoByDate[item.date] = item;
+        }
+
+        el.dateStrip.replaceChildren();
+        dates.forEach(function (d, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("data-date", d);
+          const active = d === state.selectedDate;
+          btn.className = active
+            ? "date-tab px-3.5 py-2 rounded-xl text-left bg-[#0F766E] text-white shadow-xs transition-all min-w-[92px]"
+            : "date-tab px-3.5 py-2 rounded-xl text-left bg-[#F8FAFC] text-[#0F172A] hover:bg-slate-100 border border-[#E2E8F0] transition-all min-w-[92px]";
+
+          const wd = infoByDate[d] && infoByDate[d].weekday ? infoByDate[d].weekday.slice(0, 3) : "";
+          const dayNum = d.split("-")[2] || d;
+          const label = idx === 0 ? "Today" : (idx === 1 ? "Tomorrow" : wd);
+
+          const topLine = document.createElement("div");
+          topLine.className = "flex items-center justify-between gap-2 text-[11px] " + (active ? "text-teal-100" : "text-[#475569]");
+          topLine.textContent = label;
+
+          const numLine = document.createElement("div");
+          numLine.className = "text-xs font-semibold tabular-nums mt-0.5";
+          numLine.textContent = d.slice(5) + " (" + wd + ")";
+
+          btn.appendChild(topLine);
+          btn.appendChild(numLine);
+
+          btn.addEventListener("click", function () {
+            state.selectedDate = d;
+            renderBoard();
+          });
+          el.dateStrip.appendChild(btn);
+        });
+      }
+
+      function renderBoard() {
+        if (!state.providersData || !state.bookingsData) return;
+        renderDateStrip();
+
+        if (state.providersData.today) {
+          el.istDatePill.textContent = "IST · " + state.providersData.today;
+        }
+
+        const bookings = state.bookingsData.bookings || [];
+        const checkedInBookings = bookings.filter(function (b) { return b.status === "CHECKED_IN"; });
+        const pendingBookings = bookings.filter(function (b) { return b.status === "CONFIRMED"; });
+
+        let reservedSeedCount = 0;
+        let openSlotsToday = 0;
+        let onLeaveCount = 0;
+        const allProviders = (state.providersData.doctors || []).concat(state.providersData.radiology || []);
+        for (const p of allProviders) {
+          if (p.unavailable_dates && p.unavailable_dates[state.selectedDate]) {
+            onLeaveCount++;
+          } else {
+            const db = (p.buckets_by_date && p.buckets_by_date[state.selectedDate]) || {};
+            for (const bName of ["morning", "noon", "evening"]) {
+              if (db[bName] && typeof db[bName].remaining_spots === "number") {
+                openSlotsToday += db[bName].remaining_spots;
+              }
+            }
+          }
+          const slots = (p.slots && p.slots[state.selectedDate]) || [];
+          for (const s of slots) {
+            if (s.booked && !s.booking_id) reservedSeedCount++;
+          }
+        }
+
+        el.kpiExpected.textContent = String(bookings.length);
+        el.kpiReservedNote.textContent = bookings.length + " live · " + reservedSeedCount + " pre-reserved";
+        el.kpiOpenSlots.textContent = String(openSlotsToday);
+        el.kpiCheckedIn.textContent = String(checkedInBookings.length);
+        el.kpiPendingNote.textContent = pendingBookings.length + " awaiting arrival";
+        el.kpiOnLeave.textContent = String(onLeaveCount);
+
+        const checkedInBuckets = new Set();
+        for (const b of checkedInBookings) {
+          checkedInBuckets.add(b.provider_id + "|" + b.date + "|" + b.bucket);
+        }
+
+        el.doctorsGrid.replaceChildren();
+        for (const doc of state.providersData.doctors || []) {
+          el.doctorsGrid.appendChild(createProviderCard(doc, false, checkedInBuckets));
+        }
+
+        el.radiologyGrid.replaceChildren();
+        for (const rad of state.providersData.radiology || []) {
+          el.radiologyGrid.appendChild(createProviderCard(rad, true, checkedInBuckets));
+        }
+
+        el.queueCountPill.textContent = String(bookings.length);
+        el.bookingsQueue.replaceChildren();
+        if (bookings.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "p-5 text-xs text-[#475569] text-center";
+          empty.textContent = "No live bookings yet.";
+          el.bookingsQueue.appendChild(empty);
+        } else {
+          const ordered = bookings.slice().reverse();
+          for (const b of ordered) {
+            const row = document.createElement("div");
+            row.className = "p-4 flex flex-col gap-2 hover:bg-[#F8FAFC] transition-colors";
+
+            const top = document.createElement("div");
+            top.className = "flex items-center justify-between gap-2";
+
+            const idBadge = document.createElement("span");
+            idBadge.className = "text-xs font-mono font-medium tabular-nums text-[#0F172A]";
+            idBadge.textContent = b.booking_id;
+
+            const isArrived = b.status === "CHECKED_IN";
+            const isCompleted = b.status === "COMPLETED";
+            const statusPill = document.createElement("span");
+            statusPill.className = "text-[11px] font-medium px-2 py-0.5 rounded-full border " + (
+              isCompleted
+                ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                : (isArrived
+                  ? "bg-[#F0FDFA] text-[#0F766E] border-teal-200"
+                  : "bg-amber-50 text-amber-900 border-amber-200")
+            );
+            statusPill.textContent = isCompleted ? "Completed" : (isArrived ? "Checked In" : "Confirmed");
+
+            top.appendChild(idBadge);
+            top.appendChild(statusPill);
+            row.appendChild(top);
+
+            const patientLine = document.createElement("p");
+            patientLine.className = "text-xs font-medium text-[#0F172A] tabular-nums";
+            const phoneBit = b.phone ? (" · " + maskPhone(b.phone)) : "";
+            patientLine.textContent = b.patient_name + (b.age ? (" (" + b.age + "y)") : "") + phoneBit;
+            row.appendChild(patientLine);
+
+            const detailLine = document.createElement("p");
+            detailLine.className = "text-xs text-[#475569] tabular-nums";
+            detailLine.textContent = b.provider_name + " · " + b.date + " at " + b.time;
+            row.appendChild(detailLine);
+
+            if (!isArrived && !isCompleted) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "self-start mt-1 text-xs font-medium px-3 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white transition-colors";
+              btn.textContent = "Mark Arrived";
+              btn.addEventListener("click", function () {
+                performCheckin(b.booking_id);
+              });
+              row.appendChild(btn);
+            } else if (isArrived) {
+              if (b.arrived_at) {
+                const arrivedEl = document.createElement("p");
+                arrivedEl.className = "text-xs text-[#0F766E] tabular-nums";
+                arrivedEl.textContent = "Arrived at " + new Date(b.arrived_at).toLocaleTimeString();
+                row.appendChild(arrivedEl);
+              }
+              const rxBtn = document.createElement("button");
+              rxBtn.type = "button";
+              rxBtn.className = "self-start mt-1 text-xs font-medium px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-[#0F172A] border border-[#E2E8F0] transition-colors";
+              rxBtn.textContent = "Complete & Add Prescription";
+              rxBtn.addEventListener("click", function () {
+                openRxModal(b);
+              });
+              row.appendChild(rxBtn);
+            } else if (isCompleted && b.prescription) {
+              const rxNote = document.createElement("p");
+              rxNote.className = "text-xs text-emerald-800";
+              rxNote.textContent = "Rx: " + (b.prescription.diagnosis || "Completed");
+              row.appendChild(rxNote);
+            }
+
+            el.bookingsQueue.appendChild(row);
+          }
+        }
+
+        if (state.activeDrawerProviderId) {
+          renderDayScheduleDrawer();
+        }
+      }
+
+      function formatTime12h(time24) {
+        if (!time24 || time24.indexOf(":") === -1) return time24 || "";
+        const parts = time24.split(":");
+        const h = parseInt(parts[0], 10);
+        const m = parts[1];
+        if (isNaN(h)) return time24;
+        const suffix = h >= 12 ? "PM" : "AM";
+        const h12 = h % 12 === 0 ? 12 : (h % 12);
+        return String(h12).padStart(2, "0") + ":" + m + " " + suffix;
+      }
+
+      function findProviderById(providerId) {
+        if (!state.providersData) return null;
+        const all = (state.providersData.doctors || []).concat(state.providersData.radiology || []);
+        for (const p of all) {
+          if (p.id === providerId) return p;
+        }
+        return null;
+      }
+
+      function openDayScheduleDrawer(providerId) {
+        state.activeDrawerProviderId = providerId;
+        el.dayScheduleDrawerBackdrop.classList.remove("hidden");
+        renderDayScheduleDrawer();
+      }
+
+      function closeDayScheduleDrawer() {
+        state.activeDrawerProviderId = null;
+        el.dayScheduleDrawerBackdrop.classList.add("hidden");
+      }
+
+      function renderDayScheduleDrawer() {
+        const provider = findProviderById(state.activeDrawerProviderId);
+        if (!provider || !state.providersData) return;
+
+        const dates = state.providersData.available_dates || [];
+        const infoList = state.providersData.available_date_info || [];
+        const dateIdx = dates.indexOf(state.selectedDate);
+        const infoObj = infoList.find(function (item) { return item && item.date === state.selectedDate; });
+        const weekday = infoObj && infoObj.weekday ? infoObj.weekday : "";
+
+        el.drawerProviderName.textContent = provider.name;
+        const loc = provider.room || provider.radiologist || "";
+        el.drawerProviderMeta.textContent = provider.department + (loc ? (" · " + loc) : "") + " · ₹" + provider.fee_inr;
+        el.drawerDateLabel.textContent = state.selectedDate + (weekday ? (" · " + weekday) : "");
+        el.drawerTogglePhonesBtn.textContent = state.showPhones ? "Hide phones" : "Show phones";
+
+        el.drawerPrevDayBtn.disabled = dateIdx <= 0;
+        el.drawerNextDayBtn.disabled = dateIdx === -1 || dateIdx >= dates.length - 1;
+
+        el.drawerScheduleBody.replaceChildren();
+
+        const leaveReason = provider.unavailable_dates && provider.unavailable_dates[state.selectedDate];
+        if (leaveReason) {
+          const box = document.createElement("div");
+          box.className = "leave-stripe rounded-2xl border border-rose-200 p-5 space-y-3";
+          const title = document.createElement("p");
+          title.className = "text-sm font-semibold text-rose-900";
+          title.textContent = leaveReason;
+          const desc = document.createElement("p");
+          desc.className = "text-xs text-[#475569]";
+          desc.textContent = provider.name + " is unavailable on " + state.selectedDate + ". No slots are open on this date.";
+          box.appendChild(title);
+          box.appendChild(desc);
+
+          const nextWorking = dates.find(function (d, idx) {
+            return idx > dateIdx && !(provider.unavailable_dates && provider.unavailable_dates[d]);
+          });
+          if (nextWorking) {
+            const jumpBtn = document.createElement("button");
+            jumpBtn.type = "button";
+            jumpBtn.className = "px-3.5 py-2 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-medium transition-colors";
+            jumpBtn.textContent = "Jump to next working day (" + nextWorking + ")";
+            jumpBtn.addEventListener("click", function () {
+              state.selectedDate = nextWorking;
+              renderBoard();
+            });
+            box.appendChild(jumpBtn);
+          }
+          el.drawerScheduleBody.appendChild(box);
+          return;
+        }
+
+        const dayBuckets = (provider.buckets_by_date && provider.buckets_by_date[state.selectedDate]) || {};
+        const liveBookings = (state.bookingsData && state.bookingsData.bookings) || [];
+        const rawSlots = (provider.slots && provider.slots[state.selectedDate]) || [];
+        const bucketTitles = {
+          morning: "Morning (before 12:00 PM)",
+          noon: "Noon (12:00 PM – 02:30 PM)",
+          evening: "Evening (after 03:00 PM)",
+        };
+
+        for (const bName of ["morning", "noon", "evening"]) {
+          const bInfo = dayBuckets[bName] || { slots: [] };
+          const slotList = bInfo.slots || [];
+
+          const section = document.createElement("div");
+          section.className = "space-y-2.5";
+
+          const secHeader = document.createElement("h3");
+          secHeader.className = "text-xs font-semibold text-[#475569] border-b border-[#E2E8F0] pb-1.5";
+          secHeader.textContent = bucketTitles[bName];
+          section.appendChild(secHeader);
+
+          if (slotList.length === 0) {
+            const none = document.createElement("p");
+            none.className = "text-xs text-slate-400 py-1";
+            none.textContent = "No slots scheduled in this window.";
+            section.appendChild(none);
+            el.drawerScheduleBody.appendChild(section);
+            continue;
+          }
+
+          for (const slotMeta of slotList) {
+            const slotBookings = (Array.isArray(slotMeta.bookings) && slotMeta.bookings.length > 0)
+              ? slotMeta.bookings
+              : liveBookings.filter(function (b) {
+                  return b.provider_id === provider.id && b.date === state.selectedDate && b.time === slotMeta.time;
+                });
+            const rawSlotObj = rawSlots.find(function (rs) { return rs.time === slotMeta.time; });
+            const isFull = slotMeta.is_full;
+            const remaining = slotMeta.remaining_spots != null ? slotMeta.remaining_spots : Math.max(0, slotMeta.capacity - slotMeta.booked_count);
+
+            const timeRow = document.createElement("div");
+            timeRow.className = "grid grid-cols-12 gap-3 items-start";
+
+            const timeAxis = document.createElement("div");
+            timeAxis.className = "col-span-3 pt-3 text-xs font-semibold text-[#475569] tabular-nums";
+            timeAxis.textContent = formatTime12h(slotMeta.time);
+
+            const slotCard = document.createElement("div");
+            slotCard.className = "col-span-9 rounded-xl border p-3.5 space-y-2.5 " + (
+              isFull
+                ? "bg-[#F8FAFC] border-[#E2E8F0]"
+                : (slotBookings.length > 0 ? "bg-[#F0FDFA]/70 border-teal-200" : "bg-white border-[#E2E8F0]")
+            );
+
+            const rowTop = document.createElement("div");
+            rowTop.className = "flex items-center justify-between gap-2";
+
+            const slotLabel = document.createElement("span");
+            slotLabel.className = "text-xs font-medium text-[#0F172A]";
+            slotLabel.textContent = slotBookings.length > 0 ? (slotBookings.length + " scheduled") : (isFull ? "Slot filled" : "Available");
+
+            const capPill = document.createElement("span");
+            capPill.className = "text-xs font-medium tabular-nums px-2 py-0.5 rounded-md border " + (
+              isFull
+                ? "bg-slate-100 text-[#475569] border-[#E2E8F0]"
+                : "bg-emerald-50 text-emerald-800 border-emerald-200"
+            );
+            capPill.textContent = isFull
+              ? (slotMeta.booked_count + "/" + slotMeta.capacity + " FULL")
+              : (remaining + "/" + slotMeta.capacity + " open");
+
+            rowTop.appendChild(slotLabel);
+            rowTop.appendChild(capPill);
+            slotCard.appendChild(rowTop);
+
+            if (slotBookings.length > 0) {
+              const list = document.createElement("div");
+              list.className = "space-y-2";
+              slotBookings.forEach(function (b, idx) {
+                const pRow = document.createElement("div");
+                pRow.className = "rounded-xl bg-white border border-[#E2E8F0] p-3 flex flex-col gap-1.5 shadow-xs";
+
+                const pTop = document.createElement("div");
+                pTop.className = "flex items-center justify-between gap-2";
+
+                const pName = document.createElement("span");
+                pName.className = "text-xs font-semibold text-[#0F172A] tabular-nums";
+                const qPos = b.queue_position || (idx + 1);
+                const ageText = b.age ? (" · " + b.age + " yrs") : "";
+                pName.textContent = "#" + qPos + " " + b.patient_name + ageText;
+
+                const st = document.createElement("span");
+                st.className = "text-[10px] font-medium px-2 py-0.5 rounded-full border " + (
+                  b.status === "COMPLETED"
+                    ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                    : (b.status === "CHECKED_IN"
+                      ? "bg-[#F0FDFA] text-[#0F766E] border-teal-200"
+                      : "bg-amber-50 text-amber-900 border-amber-200")
+                );
+                st.textContent = b.status;
+
+                pTop.appendChild(pName);
+                pTop.appendChild(st);
+                pRow.appendChild(pTop);
+
+                if (b.location || b.symptoms) {
+                  const pContext = document.createElement("p");
+                  pContext.className = "text-xs text-[#475569]";
+                  pContext.textContent = [
+                    b.location ? b.location : null,
+                    b.symptoms ? ("Symptoms: " + b.symptoms) : null,
+                  ].filter(Boolean).join(" · ");
+                  pRow.appendChild(pContext);
+                }
+
+                const pMeta = document.createElement("p");
+                pMeta.className = "text-[11px] text-[#475569] font-mono tabular-nums";
+                const phoneDisplay = state.showPhones
+                  ? (b.phone || b.mobile_masked || "")
+                  : (b.mobile_masked || maskPhone(b.phone));
+                pMeta.textContent = b.booking_id + (phoneDisplay ? (" · " + phoneDisplay) : "");
+                pRow.appendChild(pMeta);
+
+                if (b.status === "CONFIRMED") {
+                  const actBtn = document.createElement("button");
+                  actBtn.type = "button";
+                  actBtn.className = "self-start text-[11px] font-medium px-2.5 py-1 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white";
+                  actBtn.textContent = "Check In";
+                  actBtn.addEventListener("click", function () {
+                    performCheckin(b.booking_id);
+                  });
+                  pRow.appendChild(actBtn);
+                } else if (b.status === "CHECKED_IN") {
+                  const rxBtn = document.createElement("button");
+                  rxBtn.type = "button";
+                  rxBtn.className = "self-start text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 text-[#0F172A] border border-[#E2E8F0]";
+                  rxBtn.textContent = "Complete & Add Prescription";
+                  rxBtn.addEventListener("click", function () {
+                    openRxModal(b);
+                  });
+                  pRow.appendChild(rxBtn);
+                }
+
+                list.appendChild(pRow);
+              });
+              slotCard.appendChild(list);
+            } else if (isFull && rawSlotObj && rawSlotObj.patient) {
+              const resv = document.createElement("p");
+              resv.className = "text-xs text-[#475569]";
+              resv.textContent = "Pre-reserved (" + rawSlotObj.patient + ")";
+              slotCard.appendChild(resv);
+            }
+
+            timeRow.appendChild(timeAxis);
+            timeRow.appendChild(slotCard);
+            section.appendChild(timeRow);
+          }
+
+          el.drawerScheduleBody.appendChild(section);
+        }
+      }
+
+      async function refreshBoard() {
+        if (state.refreshInFlight) return;
+        state.refreshInFlight = true;
+        try {
+          const [provResp, bookResp] = await Promise.all([
+            fetch("/providers"),
+            fetch("/bookings"),
+          ]);
+          if (provResp.ok) {
+            state.providersData = await provResp.json();
+            if (state.providersData.hospital) {
+              el.hospitalTitle.textContent = state.providersData.hospital;
+            }
+          }
+          if (bookResp.ok) {
+            state.bookingsData = await bookResp.json();
+          }
+          renderBoard();
+          el.lastSyncedLabel.textContent = "Synced " + new Date().toLocaleTimeString();
+        } catch (_) {
+        } finally {
+          state.refreshInFlight = false;
+        }
+      }
+
+      async function stopScanner() {
+        if (state.scanner && state.scannerActive) {
+          try { await state.scanner.stop(); } catch (_) {}
+          try { state.scanner.clear(); } catch (_) {}
+        }
+        state.scannerActive = false;
+        el.qrReaderWrap.classList.add("hidden");
+        el.toggleCameraBtn.textContent = "Scan QR";
+      }
+
+      async function toggleScanner() {
+        if (state.scannerActive) {
+          await stopScanner();
+          return;
+        }
+        if (typeof Html5Qrcode === "undefined") {
+          showCheckinFeedback("QR camera library unavailable; enter Booking ID above.", "warn");
+          return;
+        }
+        el.qrReaderWrap.classList.remove("hidden");
+        el.toggleCameraBtn.textContent = "Stop";
+        state.scanner = new Html5Qrcode("qrReader");
+        try {
+          state.scannerActive = true;
+          await state.scanner.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: { width: 220, height: 220 } },
+            async function (decodedText) {
+              await stopScanner();
+              await performCheckin(decodedText);
+            },
+            function () {}
+          );
+        } catch (err) {
+          await stopScanner();
+          showCheckinFeedback("Camera unavailable or denied. Use manual Booking ID.", "warn");
+        }
+      }
+
+      el.checkinForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        performCheckin(el.bookingIdInput.value);
+      });
+
+      el.toggleCameraBtn.addEventListener("click", toggleScanner);
+
+      el.togglePhonesBtn.addEventListener("click", function () {
+        state.showPhones = !state.showPhones;
+        el.togglePhonesBtn.textContent = state.showPhones ? "Hide phones" : "Show phones";
+        el.drawerTogglePhonesBtn.textContent = state.showPhones ? "Hide phones" : "Show phones";
+        renderBoard();
+      });
+
+      el.drawerTogglePhonesBtn.addEventListener("click", function () {
+        state.showPhones = !state.showPhones;
+        el.togglePhonesBtn.textContent = state.showPhones ? "Hide phones" : "Show phones";
+        el.drawerTogglePhonesBtn.textContent = state.showPhones ? "Hide phones" : "Show phones";
+        renderBoard();
+      });
+
+      el.closeScheduleDrawerBtn.addEventListener("click", closeDayScheduleDrawer);
+      el.dayScheduleDrawerBackdrop.addEventListener("click", function (ev) {
+        if (ev.target === el.dayScheduleDrawerBackdrop) {
+          closeDayScheduleDrawer();
+        }
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && state.activeDrawerProviderId) {
+          closeDayScheduleDrawer();
+        }
+      });
+
+      el.drawerPrevDayBtn.addEventListener("click", function () {
+        const dates = (state.providersData && state.providersData.available_dates) || [];
+        const idx = dates.indexOf(state.selectedDate);
+        if (idx > 0) {
+          state.selectedDate = dates[idx - 1];
+          renderBoard();
+        }
+      });
+
+      el.drawerNextDayBtn.addEventListener("click", function () {
+        const dates = (state.providersData && state.providersData.available_dates) || [];
+        const idx = dates.indexOf(state.selectedDate);
+        if (idx !== -1 && idx < dates.length - 1) {
+          state.selectedDate = dates[idx + 1];
+          renderBoard();
+        }
+      });
+
+      el.resetDemoBtn.addEventListener("click", async function () {
+        el.resetDemoBtn.disabled = true;
+        try {
+          await fetch("/reset", { method: "POST" });
+          el.checkinResult.classList.add("hidden");
+          el.bookingIdInput.value = "";
+          await refreshBoard();
+        } finally {
+          el.resetDemoBtn.disabled = false;
+        }
+      });
+
+      let activeRxBookingId = null;
+      const rxDialog = document.getElementById("rxDialog");
+      const rxForm = document.getElementById("rxForm");
+      const rxBookingMeta = document.getElementById("rxBookingMeta");
+      const rxCancelBtn = document.getElementById("rxCancelBtn");
+
+      function openRxModal(booking) {
+        activeRxBookingId = booking.booking_id;
+        rxBookingMeta.textContent = booking.booking_id + " · " + booking.patient_name;
+        if (typeof rxDialog.showModal === "function") rxDialog.showModal();
+      }
+
+      rxCancelBtn.addEventListener("click", function () {
+        if (typeof rxDialog.close === "function") rxDialog.close();
+      });
+
+      rxForm.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        if (!activeRxBookingId) return;
+        const payload = {
+          diagnosis: document.getElementById("rxDiagnosis").value.trim(),
+          medicines: [
+            {
+              name: document.getElementById("rxMedName").value.trim(),
+              dosage: document.getElementById("rxMedDosage").value.trim(),
+              duration: document.getElementById("rxMedDuration").value.trim(),
+            },
+          ],
+          advice: document.getElementById("rxAdvice").value.trim(),
+          follow_up_date: document.getElementById("rxFollowUp").value || null,
+        };
+        const resp = await fetch("/bookings/" + encodeURIComponent(activeRxBookingId) + "/prescription", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (resp.ok) {
+          if (typeof rxDialog.close === "function") rxDialog.close();
+          rxForm.reset();
+          showCheckinFeedback("Completed: Prescription saved for " + activeRxBookingId, "success");
+          await refreshBoard();
+        }
+      });
+
+      // Initial load + 2s auto-refresh
+      refreshBoard();
+      setInterval(refreshBoard, 2000);
+    })();
+  </script>
+</body>
+</html>

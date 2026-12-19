@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+google-genai>=3.2.0
+pydantic
+python-dotenv
+pytest
+httpx
+qrcode[pil]
+firebase-admin

@@ -1,0 +1,40 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*firebase-adminsdk*.json
+*service-account*.json
+credentials*.json
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Python Caches & Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+
+# Test & Lint Caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Runtime / Local Demo State (keep data/seed_data.json tracked)
+data/user_history.json
+
+# OS & Editor Files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
+

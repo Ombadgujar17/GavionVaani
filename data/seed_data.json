@@ -1,0 +1,205 @@
+{
+  "hospital": "Sahyadri Multi-Specialty Hospital, Pune",
+  "demo_today": "2026-12-19",
+  "doctors": [
+    {
+      "id": "doc_cardio_01",
+      "name": "Dr. Rohan Kulkarni",
+      "department": "Cardiology",
+      "aliases": ["heart", "hruday", "dil", "kulkarni", "cardio", "cardiologist"],
+      "symptom_tags": ["chest pain", "chhati dukhte", "chhati mein dard", "heart palpitations", "dil ki dhadkan", "high bp", "blood pressure", "breathlessness", "saans phoolna"],
+      "fee_inr": 800,
+      "room": "OPD-201",
+      "languages": ["mr", "hi", "en"],
+      "unavailable_dates": {
+        "2026-12-22": "On Leave / Holiday"
+      },
+      "slots": {
+        "2026-12-19": [
+          { "time": "10:00", "bucket": "morning", "booked": true, "patient": "Reserved" },
+          { "time": "11:00", "bucket": "morning", "booked": true, "patient": "Reserved" },
+          { "time": "12:30", "bucket": "noon", "capacity": 1, "booked": false, "patient": null },
+          { "time": "16:00", "bucket": "evening", "booked": true, "patient": "Reserved" },
+          { "time": "17:30", "bucket": "evening", "booked": true, "patient": "Reserved" }
+        ],
+        "2026-12-20": [
+          { "time": "09:30", "bucket": "morning", "booked": false, "patient": null },
+          { "time": "13:00", "bucket": "noon", "booked": false, "patient": null },
+          { "time": "16:30", "bucket": "evening", "booked": false, "patient": null }
+        ]
+      }
+    },
+    {
+      "id": "doc_ortho_01",
+      "name": "Dr. Sneha Deshmukh",
+      "department": "Orthopedics",
+      "aliases": ["bone", "haddi", "joint", "gudgha", "ghutna", "deshmukh", "ortho"],
+      "symptom_tags": ["knee pain", "gudgha dukhto", "ghutne mein dard", "back pain", "kamar dukhte", "joint pain", "sandhedukhi", "sprain", "fracture", "shoulder pain"],
+      "fee_inr": 700,
+      "room": "OPD-104",
+      "languages": ["mr", "hi", "en"],
+      "slots": {
+        "2026-12-19": [
+          { "time": "10:30", "bucket": "morning", "capacity": 1, "booked": false, "patient": null },
+          { "time": "13:00", "bucket": "noon", "booked": false, "patient": null },
+          { "time": "17:00", "bucket": "evening", "booked": true, "patient": "Reserved" }
+        ],
+        "2026-12-20": [
+          { "time": "10:00", "bucket": "morning", "booked": false, "patient": null },
+          { "time": "12:30", "bucket": "noon", "booked": false, "patient": null }
+        ]
+      }
+    },
+    {
+      "id": "doc_pedia_01",
+      "name": "Dr. Amit Sharma",
+      "department": "Pediatrics",
+      "aliases": ["child", "kids", "baccha", "balrog", "sharma", "pedia", "baby", "mulga", "mulgi"],
+      "symptom_tags": ["child fever", "bacche ko bukhar", "mulala taap", "kids cough", "vaccination", "laskaran", "baby cold", "ear pain child"],
+      "fee_inr": 600,
+      "room": "OPD-108",
+      "languages": ["hi", "en", "mr"],
+      "slots": {
+        "2026-12-19": [
+          { "time": "10:30", "bucket": "morning", "booked": true, "patient": "Reserved" },
+          { "time": "13:30", "bucket": "noon", "booked": false, "patient": null },
+          { "time": "16:30", "bucket": "evening", "booked": false, "patient": null }
+        ],
+        "2026-12-20": [
+          { "time": "10:00", "bucket": "morning", "booked": false, "patient": null },
+          { "time": "15:30", "bucket": "evening", "booked": false, "patient": null }
+        ]
+      }
+    },
+    {
+      "id": "doc_gen_01",
+      "name": "Dr. Meera Joshi",
+      "department": "General Medicine",
+      "aliases": ["fever", "taap", "bukhar", "cold", "sardi", "khansi", "physician", "joshi", "general"],
+      "symptom_tags": ["fever", "taap", "bukhar", "cold", "sardi", "cough", "khansi", "headache", "doke dukhte", "sir dard", "weakness", "body pain", "angdukhi", "viral", "stomach pain", "pet dukhte"],
+      "fee_inr": 500,
+      "room": "OPD-101",
+      "languages": ["mr", "hi", "en"],
+      "slots": {
+        "2026-12-19": [
+          { "time": "09:30", "bucket": "morning", "booked": false, "patient": null },
+          { "time": "12:00", "bucket": "noon", "booked": false, "patient": null },
+          { "time": "16:30", "bucket": "evening", "booked": false, "patient": null }
+        ],
+        "2026-12-20": [
+          { "time": "09:00", "bucket": "morning", "booked": false, "patient": null },
+          { "time": "12:30", "bucket": "noon", "booked": false, "patient": null }
+        ]
+      }
+    },
+    {
+      "id": "doc_rad_01",
+      "name": "Dr. Vikram Patil",
+      "department": "Radiology Consultant",
+      "aliases": ["radiologist", "report review", "scan doctor", "patil", "radiology"],
+      "symptom_tags": ["scan report", "mri report", "ct report", "xray review", "sonography review", "imaging consult"],
+      "fee_inr": 650,
+      "room": "Diagnostics-B1",
+      "languages": ["mr", "hi", "en"],
+      "slots": {
+        "2026-12-19": [
+          { "time": "11:00", "bucket": "morning", "booked": true, "patient": "Reserved" },
+          { "time": "13:00", "bucket": "noon", "booked": false, "patient": null },
+          { "time": "16:00", "bucket": "evening", "booked": true, "patient": "Reserved" }
+        ],
+        "2026-12-20": [
+          { "time": "10:30", "bucket": "morning", "capacity": 1, "booked": false, "patient": null },
+          { "time": "14:00", "bucket": "noon", "booked": false, "patient": null }
+        ]
+      }
+    }
+  ],
+  "radiology": [
+    {
+      "id": "rad_mri_01",
+      "name": "MRI Scan (3T)",
+      "radiologist": "Dr. Vikram Patil",
+      "department": "Radiology - MRI",
+      "aliases": ["mri", "brain mri", "knee mri", "spine mri", "magnetic scan"],
+      "symptom_tags": ["severe headache", "migraine", "spine issue", "slipped disc", "ligament tear", "brain scan"],
+      "fee_inr": 5500,
+      "prep_note": "Remove all metallic items/jewellery; arrive 15 mins early.",
+      "slots": {
+        "2026-12-19": [
+          { "time": "09:00", "bucket": "morning", "booked": true, "patient": "Reserved" },
+          { "time": "12:30", "bucket": "noon", "booked": true, "patient": "Reserved" },
+          { "time": "16:00", "bucket": "evening", "booked": true, "patient": "Reserved" }
+        ],
+        "2026-12-20": [
+          { "time": "08:30", "bucket": "morning", "booked": false, "patient": null },
+          { "time": "12:30", "bucket": "noon", "capacity": 1, "booked": false, "patient": null },
+          { "time": "16:00", "bucket": "evening", "booked": false, "patient": null }
+        ]
+      }
+    },
+    {
+      "id": "rad_ct_01",
+      "name": "CT Scan (128-Slice)",
+      "radiologist": "Dr. Ananya Rao",
+      "department": "Radiology - CT",
+      "aliases": ["ct", "ct scan", "cat scan", "chest ct", "head ct"],
+      "symptom_tags": ["head injury", "chest scan", "kidney stone ct", "sinus issue", "abdominal ct"],
+      "fee_inr": 3200,
+      "prep_note": "4 hours fasting required if contrast CT is prescribed.",
+      "slots": {
+        "2026-12-19": [
+          { "time": "10:30", "bucket": "morning", "booked": true, "patient": "Reserved" },
+          { "time": "13:00", "bucket": "noon", "booked": false, "patient": null },
+          { "time": "15:30", "bucket": "evening", "booked": false, "patient": null }
+        ],
+        "2026-12-20": [
+          { "time": "09:00", "bucket": "morning", "booked": false, "patient": null },
+          { "time": "12:00", "bucket": "noon", "booked": false, "patient": null }
+        ]
+      }
+    },
+    {
+      "id": "rad_usg_01",
+      "name": "Ultrasound / Sonography (USG)",
+      "radiologist": "Dr. Priya Nair",
+      "department": "Radiology - Ultrasound",
+      "aliases": ["usg", "ultrasound", "sonography", "sono", "abdomen scan", "pregnancy scan"],
+      "symptom_tags": ["stomach scan", "pet dukhte", "pelvic scan", "pregnancy", "gallbladder", "liver scan", "kidney ultrasound"],
+      "fee_inr": 1500,
+      "prep_note": "Drink 1L water 1 hour prior for pelvic/lower abdomen scan.",
+      "slots": {
+        "2026-12-19": [
+          { "time": "11:00", "bucket": "morning", "booked": false, "patient": null },
+          { "time": "13:30", "bucket": "noon", "booked": false, "patient": null },
+          { "time": "16:00", "bucket": "evening", "booked": true, "patient": "Reserved" }
+        ],
+        "2026-12-20": [
+          { "time": "09:30", "bucket": "morning", "booked": false, "patient": null },
+          { "time": "12:30", "bucket": "noon", "booked": false, "patient": null }
+        ]
+      }
+    },
+    {
+      "id": "rad_xray_01",
+      "name": "Digital X-Ray",
+      "radiologist": "Dr. Vikram Patil",
+      "department": "Radiology - X-Ray",
+      "aliases": ["xray", "x-ray", "x ray", "chest xray", "fracture"],
+      "symptom_tags": ["bone fracture", "chest cough xray", "ankle twist", "hand injury", "dental xray"],
+      "fee_inr": 450,
+      "prep_note": "No fasting needed; wear loose comfortable clothing.",
+      "slots": {
+        "2026-12-19": [
+          { "time": "10:00", "bucket": "morning", "booked": false, "patient": null },
+          { "time": "12:30", "bucket": "noon", "capacity": 1, "booked": false, "patient": null },
+          { "time": "15:30", "bucket": "evening", "booked": false, "patient": null }
+        ],
+        "2026-12-20": [
+          { "time": "09:00", "bucket": "morning", "booked": false, "patient": null },
+          { "time": "12:00", "bucket": "noon", "booked": false, "patient": null }
+        ]
+      }
+    }
+  ]
+}
+
