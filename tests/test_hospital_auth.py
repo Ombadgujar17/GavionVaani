@@ -73,7 +73,7 @@ def test_landing_book_and_hospital_navigation_isolated():
     home = c.get("/")
     assert home.status_code == 200
     assert 'href="/book"' in home.text
-    assert "/hospital" not in home.text
+    assert 'href="/hospital/login"' in home.text
     assert "Hospital Desk" not in home.text
 
     book = c.get("/book")
