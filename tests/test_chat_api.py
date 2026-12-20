@@ -13,7 +13,8 @@ client = TestClient(main_mod.app)
 
 
 @pytest.fixture(autouse=True)
-def _reset_app():
+def _reset_app(monkeypatch):
+    monkeypatch.setenv("DEMO_TODAY", "2026-12-19")
     client.post("/reset")
     yield
     client.post("/reset")

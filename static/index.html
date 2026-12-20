@@ -86,6 +86,64 @@
   </header>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Patient Sign-In Gate (Shown before talking to Vaani) -->
+    <section id="patientAuthGate" aria-label="Patient Sign In" class="max-w-md mx-auto py-6 sm:py-10">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#F0FDFA] border border-teal-200 text-[#0F766E] flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display text-lg font-semibold text-[#0F172A]">Sign in to speak with Vaani</h1>
+            <p class="text-xs text-[#475569] mt-0.5">Access live voice booking, past prescriptions &amp; QR pass</p>
+          </div>
+        </div>
+
+        <div id="gateDemoBox" class="hidden rounded-xl bg-[#F0FDFA]/70 border border-teal-200 p-4 space-y-3">
+          <p class="text-xs text-[#0F172A] leading-relaxed">
+            Demo mode is active. Sign in as <strong>Om Badgujar</strong> (<code class="font-mono">demo_user_om</code>) to start your voice or chat session with Vaani.
+          </p>
+          <button
+            id="gateDemoLoginBtn"
+            type="button"
+            class="w-full py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-medium shadow-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0F766E]"
+          >
+            Continue as Om Badgujar
+          </button>
+        </div>
+
+        <form id="gateFirebaseForm" class="hidden space-y-3.5">
+          <div>
+            <label for="gateFbEmail" class="block text-xs font-medium text-[#0F172A] mb-1">Email</label>
+            <input id="gateFbEmail" type="email" required autocomplete="email" placeholder="patient@example.com" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]" />
+          </div>
+          <div>
+            <label for="gateFbPassword" class="block text-xs font-medium text-[#0F172A] mb-1">Password</label>
+            <input id="gateFbPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]" />
+          </div>
+          <p id="gateFbError" role="alert" class="hidden text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+          <div class="flex gap-2.5 pt-1">
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-medium transition-colors">
+              Sign In
+            </button>
+            <button id="gateFbSignUpBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#E2E8F0] text-sm font-medium transition-colors">
+              Create Account
+            </button>
+          </div>
+        </form>
+
+        <div class="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#475569]">
+          <a href="/" class="hover:text-[#0F172A] transition-colors">← Back to Home</a>
+          <span>Sahyadri Hospital, Pune</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticated Patient Workspace -->
+    <div id="patientWorkspace" class="hidden space-y-6">
     <!-- Hero Voice Stage Card (2-Column Balanced Layout) -->
     <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden" aria-label="Voice Receptionist Stage">
       <div class="grid grid-cols-1 lg:grid-cols-12">
@@ -407,6 +465,7 @@
         </div>
       </div>
     </details>
+    </div>
   </main>
 
   <!-- Sign In / My Visits Slide-Over Drawer -->
@@ -566,6 +625,15 @@
         signOutBtn: document.getElementById("signOutBtn"),
         refreshVisitsBtn: document.getElementById("refreshVisitsBtn"),
         myVisitsList: document.getElementById("myVisitsList"),
+        patientAuthGate: document.getElementById("patientAuthGate"),
+        patientWorkspace: document.getElementById("patientWorkspace"),
+        gateDemoBox: document.getElementById("gateDemoBox"),
+        gateDemoLoginBtn: document.getElementById("gateDemoLoginBtn"),
+        gateFirebaseForm: document.getElementById("gateFirebaseForm"),
+        gateFbEmail: document.getElementById("gateFbEmail"),
+        gateFbPassword: document.getElementById("gateFbPassword"),
+        gateFbError: document.getElementById("gateFbError"),
+        gateFbSignUpBtn: document.getElementById("gateFbSignUpBtn"),
       };
 
       function showNotice(msg) {
@@ -872,6 +940,10 @@
       }
 
       async function startVoiceCall() {
+        if (!state.user) {
+          showNotice("Please sign in first to start a voice call with Vaani.");
+          return;
+        }
         showNotice("");
         setCallStatus("Connecting", "connecting");
 
@@ -1025,6 +1097,7 @@
 
       // --- /chat Text & Fallback Chips ---
       async function sendChatMessage(message) {
+        if (!state.user) return;
         const trimmed = (message || "").trim();
         if (!trimmed) return;
         appendTranscript("user", trimmed);
@@ -1165,12 +1238,26 @@
         }
       }
 
+      function unlockPatientWorkspace() {
+        el.patientAuthGate.classList.add("hidden");
+        el.patientWorkspace.classList.remove("hidden");
+      }
+
+      function lockPatientWorkspace() {
+        if (state.callActive) {
+          stopVoiceCall(true);
+        }
+        el.patientWorkspace.classList.add("hidden");
+        el.patientAuthGate.classList.remove("hidden");
+      }
+
       async function loadMyAppointments() {
         try {
           const resp = await fetch("/my/appointments", { headers: getAuthHeaders() });
           if (!resp.ok) return;
           const data = await resp.json();
           state.user = data.user;
+          unlockPatientWorkspace();
           el.authSignedOutBox.classList.add("hidden");
           el.authSignedInBox.classList.remove("hidden");
           el.signedInName.textContent = (data.user.name || data.user.uid) + " (" + data.user.auth_mode + ")";
@@ -1197,6 +1284,8 @@
           if (cfg.enabled && cfg.web_api_key) {
             el.firebaseLoginForm.classList.remove("hidden");
             el.demoLoginBox.classList.add("hidden");
+            el.gateFirebaseForm.classList.remove("hidden");
+            el.gateDemoBox.classList.add("hidden");
             el.authSubtitle.textContent = "Firebase Auth (" + cfg.project_id + ")";
             await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
             await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js");
@@ -1216,10 +1305,13 @@
           } else {
             el.demoLoginBox.classList.remove("hidden");
             el.firebaseLoginForm.classList.add("hidden");
+            el.gateDemoBox.classList.remove("hidden");
+            el.gateFirebaseForm.classList.add("hidden");
             el.authSubtitle.textContent = "Demo Patient Memory";
           }
         } catch (_) {
           el.demoLoginBox.classList.remove("hidden");
+          el.gateDemoBox.classList.remove("hidden");
         }
       }
 
@@ -1268,6 +1360,10 @@
         state.demoUser = "demo_user_om";
         await loadMyAppointments();
       });
+      el.gateDemoLoginBtn.addEventListener("click", async function () {
+        state.demoUser = "demo_user_om";
+        await loadMyAppointments();
+      });
       el.refreshVisitsBtn.addEventListener("click", loadMyAppointments);
       el.signOutBtn.addEventListener("click", async function () {
         state.user = null;
@@ -1279,6 +1375,26 @@
         el.authSignedInBox.classList.add("hidden");
         el.authSignedOutBox.classList.remove("hidden");
         el.myVisitsBtn.textContent = "Sign In / My Visits";
+        lockPatientWorkspace();
+      });
+      el.gateFirebaseForm.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        el.gateFbError.classList.add("hidden");
+        try {
+          await window.firebase.auth().signInWithEmailAndPassword(el.gateFbEmail.value.trim(), el.gateFbPassword.value);
+        } catch (err) {
+          el.gateFbError.textContent = err.message || "Sign-in failed.";
+          el.gateFbError.classList.remove("hidden");
+        }
+      });
+      el.gateFbSignUpBtn.addEventListener("click", async function () {
+        el.gateFbError.classList.add("hidden");
+        try {
+          await window.firebase.auth().createUserWithEmailAndPassword(el.gateFbEmail.value.trim(), el.gateFbPassword.value);
+        } catch (err) {
+          el.gateFbError.textContent = err.message || "Sign-up failed.";
+          el.gateFbError.classList.remove("hidden");
+        }
       });
       el.firebaseLoginForm.addEventListener("submit", async function (ev) {
         ev.preventDefault();
