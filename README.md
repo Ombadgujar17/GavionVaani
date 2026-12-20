@@ -114,3 +114,31 @@ GavionVaani/
 .venv/bin/pytest tests/ -q
 ```
 
+---
+
+## Deploy to Google Cloud Run
+
+The container listens on `$PORT` (default `8080`), includes `tzdata` for `Asia/Kolkata` rolling dates, and uses Application Default Credentials (no service-account JSON key file needed).
+
+1. **Authenticate & set your project:**
+   ```bash
+   gcloud auth login
+   gcloud config set project geminisprints26pnq-4852
+   ```
+
+2. **Deploy directly from source (Mumbai `asia-south1`, closest to Pune):**
+   ```bash
+   gcloud run deploy gavion-vaani \
+     --source . \
+     --region asia-south1 \
+     --platform managed \
+     --allow-unauthenticated \
+     --timeout=3600 \
+     --session-affinity \
+     --set-env-vars "ENABLE_FIREBASE=true,FIREBASE_PROJECT_ID=geminisprints26pnq-4852,DEMO_SEED_HISTORY=true,HOSPITAL_ADMIN_USER=admin" \
+     --set-secrets "GEMINI_API_KEY=GEMINI_API_KEY:latest,FIREBASE_WEB_API_KEY=FIREBASE_WEB_API_KEY:latest,HOSPITAL_ADMIN_PASS=HOSPITAL_ADMIN_PASS:latest,HOSPITAL_SESSION_SECRET=HOSPITAL_SESSION_SECRET:latest"
+   ```
+
+   > **Tip:** `--timeout=3600` and `--session-affinity` keep `/ws/voice` WebSocket sessions and in-memory slot/booking state sticky on a single instance during demos. For quick testing without Secret Manager, you can pass secrets via `--set-env-vars` instead of `--set-secrets`.
+
+

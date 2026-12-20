@@ -7,3 +7,4 @@ pytest
 httpx
 qrcode[pil]
 firebase-admin
+python-multipart
